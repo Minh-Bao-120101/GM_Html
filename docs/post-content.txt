@@ -1,0 +1,46 @@
+
+1. Quản trị nội dung kiểu “data-driven”, mình làm JSON tĩnh rồi JS render ra card. 
+a. Thêm/sửa bài chỉ động vào 1 file JSON
+b. Vẫn giữ nguyên phân trang + lọc + deep-link (JS không đổi logic)
+
+c. Cấu trúc file: /assets/data/news.json
+<pre>
+[
+  {
+    "id": "report-july-2025",
+    "title": "Ra mắt báo cáo thị trường tháng 7/2025",
+    "category": "news",
+    "date": "2025-07-30",
+    "excerpt": "Tổng hợp biến động chính, tác động từ lạm phát và kỳ vọng lãi suất.",
+    "image": "/assets/news/report-july.jpg",
+    "alt": "Báo cáo thị trường tháng 7/2025",
+    "href": "/pages/news/report-july-2025.html"
+  },
+  {
+    "id": "bonus-30-new-accounts",
+    "title": "Bonus 30% cho tài khoản mới",
+    "category": "promotions",
+    "date": "2025-07-15",
+    "excerpt": "Nạp lần đầu, nhận thưởng 30% – áp dụng có điều kiện.",
+    "image": "/assets/news/bonus-30.jpg",
+    "alt": "Khuyến mãi Bonus 30% cho tài khoản mới",
+    "href": "/pages/promotions/bonus-30.html"
+  }
+]
+</pre>
+
+d. Quy ước trường
+- category: news | promotions | platform
+- date: ISO YYYY-MM-DD
+- image: đường dẫn tuyệt đối
+- href: đường dẫn chi tiết (có thể tạm để "#")
+
+e. Quick checklist cho team content
+ - Ảnh 16:9, tên file theo slug, dung lượng < 200 KB nếu có thể
+ - data-date đúng ISO YYYY-MM-DD
+ - Tiêu đề ≤ 90 ký tự, tránh thuật ngữ nội bộ
+ - Excerpt ≤ 160 ký tự, nói lợi ích rõ ràng
+ - category đúng nhóm (news/promotions/platform)
+ - href trỏ đúng trang chi tiết (nếu có)
+ - alt ảnh mô tả đúng nội dung
+
